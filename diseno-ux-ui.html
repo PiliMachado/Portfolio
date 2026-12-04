@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Diseño UX/UI — Pilar Machado</title>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&family=Inter:wght@800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;0,800;1,300&family=Inter:wght@800&display=swap" rel="stylesheet" />
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html { scroll-padding-top: 80px; }
@@ -46,6 +46,10 @@
     .nx-mark { display: flex; align-items: center; gap: 0.6rem; }
     .nx-mark svg { width: 74px; height: 46px; }
     .nx-mark b { font-family: 'Inter', sans-serif; font-weight: 800; font-size: 3rem; letter-spacing: -0.03em; color: #17679C; }
+    .pu-mark { display: flex; align-items: center; gap: 0.7rem; font-family: 'DM Sans', sans-serif; }
+    .pu-sym { width: 46px; height: 46px; border-radius: 50%; background: conic-gradient(from 30deg, #E731AC, #D2EC3B, #BDE6D5, #E731AC); box-shadow: 0 0 0 5px #fff, 0 0 0 6px rgba(33,22,77,0.08); }
+    .pu-mark b { font-weight: 800; font-size: 3rem; letter-spacing: -0.04em; color: #21164D; line-height: 1; }
+    .pu-mark i { font-style: normal; color: #B82382; }
     .uxf-front { position: absolute; left: 0; right: 0; bottom: 0; height: 280px; z-index: 3;
       -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 300' preserveAspectRatio='none'><path d='M24 0 H190 C204 0 210 7 216 16 L222 26 C227 34 233 38 246 38 H476 Q500 38 500 62 V276 Q500 300 476 300 H24 Q0 300 0 276 V24 Q0 0 24 0 Z'/></svg>") 0 0 / 100% 100% no-repeat; mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 300' preserveAspectRatio='none'><path d='M24 0 H190 C204 0 210 7 216 16 L222 26 C227 34 233 38 246 38 H476 Q500 38 500 62 V276 Q500 300 476 300 H24 Q0 300 0 276 V24 Q0 0 24 0 Z'/></svg>") 0 0 / 100% 100% no-repeat;
       background: linear-gradient(165deg, rgba(122,36,54,0.28) 0%, rgba(122,36,54,0.6) 55%, rgba(84,22,37,0.88) 100%);
@@ -60,7 +64,7 @@
     .uxf:hover .uxf-front { transform: translateY(4px); }
     .uxf:hover .uxf-cta { background: #F1EADC; border-color: #F1EADC; color: var(--accent); }
     .uxf:hover .uxf-name { opacity: 1; transform: none; }
-    @media (max-width: 900px) { .ux-wrap { grid-template-columns: minmax(0, 520px); padding-top: 9rem; } .uxf { height: 360px; } .uxf-front { height: 230px; } .uxf-logo { bottom: 95px; } .nx-mark b { font-size: 2.2rem; } }
+    @media (max-width: 900px) { .ux-wrap { grid-template-columns: minmax(0, 520px); padding-top: 9rem; } .uxf { height: 360px; } .uxf-front { height: 230px; } .uxf-logo { bottom: 95px; } .nx-mark b { font-size: 2.2rem; } .pu-mark b { font-size: 2.2rem; } .pu-sym { width: 34px; height: 34px; } }
 
     /* REFERENCIAS */
     .refs { padding: 3.5rem 2.5rem 4.5rem; border-top: 0.5px solid var(--border); max-width: 1150px; margin: 0 auto; width: 100%; box-sizing: border-box; }
@@ -101,6 +105,16 @@
         <div class="uxf-text"><div class="uxf-kicker">Proyecto de grado · Fundación Astur · UCU 2026</div><div class="uxf-sub">Plataforma para encontrar actividades · personas de 60 a 65 años</div></div>
       </div>
       <div class="uxf-name">NEXAR</div>
+    </a>
+    <a class="uxf" href="puente.html">
+      <div class="uxf-logo">
+        <div class="pu-mark"><span class="pu-sym"></span><b>puente<i>.</i></b></div>
+      </div>
+      <div class="uxf-front">
+        <span class="uxf-cta">Ver proyecto ↗</span>
+        <div class="uxf-text"><div class="uxf-kicker">Emprendimiento · App · UX/UI</div><div class="uxf-sub">App para conseguir la primera experiencia laboral · candidatos y organizaciones</div></div>
+      </div>
+      <div class="uxf-name">PUENTE</div>
     </a>
   </div>
 
