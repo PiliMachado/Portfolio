@@ -33,10 +33,12 @@
     .lightbox img { max-width: 90vw; max-height: 90vh; object-fit: contain; }
     .lightbox-close { position: absolute; top: 1.5rem; right: 2rem; font-size: 2rem; color: var(--gray); cursor: pointer; transition: color 0.2s; }
     .lightbox-close:hover { color: var(--accent); }
-    .lightbox-prev, .lightbox-next { position: absolute; top: 50%; transform: translateY(-50%); font-size: 2rem; color: var(--gray); cursor: pointer; transition: color 0.2s; padding: 1rem; user-select: none; }
-    .lightbox-prev { left: 1rem; }
-    .lightbox-next { right: 1rem; }
-    .lightbox-prev:hover, .lightbox-next:hover { color: var(--accent); }
+    .lightbox-prev, .lightbox-next { position: absolute; top: 50%; transform: translateY(-50%); width: 58px; height: 58px; display: flex; align-items: center; justify-content: center; padding: 0; border: 2px solid #F1EADC; border-radius: 50%; background: var(--accent); color: #F1EADC; box-shadow: 0 4px 18px rgba(0,0,0,0.5); transition: background 0.2s, color 0.2s; user-select: none; -webkit-tap-highlight-color: transparent; z-index: 2; }
+    .lightbox-prev svg, .lightbox-next svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+    .lightbox-prev { left: 1.5rem; }
+    .lightbox-next { right: 1.5rem; }
+    .lightbox-prev:hover, .lightbox-next:hover { background: #F1EADC; color: var(--accent); }
+    @media (max-width: 700px) { .lightbox-prev, .lightbox-next { width: 46px; height: 46px; } .lightbox-prev { left: 0.6rem; } .lightbox-next { right: 0.6rem; } }
     .pm-footer { padding: 2rem 2.5rem; display: flex; justify-content: space-between; align-items: center; border-top: 0.5px solid var(--border); }
     .pm-footer-name { font-family: 'Bebas Neue', sans-serif; font-size: 1.1rem; letter-spacing: 0.1em; color: var(--gray); }
     .pm-footer-copy { font-size: 0.72rem; color: rgba(136,136,136,0.5); letter-spacing: 0.05em; }
@@ -79,9 +81,9 @@
   </div>
   <div class="lightbox" id="lightbox">
     <span class="lightbox-close" onclick="closeLightbox()">×</span>
-    <span class="lightbox-prev" onclick="changePhoto(-1)">‹</span>
+    <button type="button" class="lightbox-prev" aria-label="Foto anterior" onclick="changePhoto(-1)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
     <img id="lightbox-img" src="" alt="" />
-    <span class="lightbox-next" onclick="changePhoto(1)">›</span>
+    <button type="button" class="lightbox-next" aria-label="Foto siguiente" onclick="changePhoto(1)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
   <footer class="pm-footer">
     <span class="pm-footer-name">Pilar Machado</span>
@@ -94,6 +96,9 @@
     function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); }
     function changePhoto(dir) { current = (current + dir + imgs.length) % imgs.length; document.getElementById('lightbox-img').src = imgs[current]; }
     document.getElementById('lightbox').addEventListener('click', function(e) { if (e.target === this) closeLightbox(); });
+    let touchX = null;
+    document.getElementById('lightbox').addEventListener('touchstart', function(e) { touchX = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+    document.getElementById('lightbox').addEventListener('touchend', function(e) { if (touchX === null) return; const d = e.changedTouches[0].clientX - touchX; touchX = null; if (Math.abs(d) > 50) changePhoto(d < 0 ? 1 : -1); }, { passive: true });
     document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); if (e.key === 'ArrowRight') changePhoto(1); if (e.key === 'ArrowLeft') changePhoto(-1); });
   </script>
 </body>
